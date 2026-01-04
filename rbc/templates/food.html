@@ -1,0 +1,119 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+{% include 'nav.html' %}
+
+<h1>{{ items.name }} {{ items.price }}</h1>
+
+<!-- ================= Reviews Display ================= -->
+{% for r in rev %}
+    <div style="margin-bottom:15px; padding:10px; background:#f8f9fa; border-radius:8px;">
+        <strong>{{ r.user }}</strong><br>
+        <span style="color:gold; font-size:18px;">
+            {% comment %} {% for i in "12345"|slice:":r.rating" %}
+            ★
+            {% endfor %} {% endcomment %}
+            {% with ''|center:r.rating as stars %}
+                {% for _ in stars %}
+                    ★
+                {% endfor %}
+            {% endwith %}
+        </span>
+
+        <p style="margin-top:5px;">{{ r.body }}</p>
+    </div>
+{% endfor %}
+
+<!-- ================= Review Form ================= -->
+<div class="review-box">
+<form method="POST" action="">
+    {% csrf_token %}
+
+    <textarea name="body"
+        class="form-control mb-2"
+        placeholder="Write your review..."
+        required></textarea>
+
+    {% comment %} <div class="star-rating mb-2">
+        <input type="radio" id="star5" name="rating" value="5">
+        <label for="star5">★</label>
+
+        <input type="radio" id="star4" name="rating" value="4">
+        <label for="star4">★</label>
+
+        <input type="radio" id="star3" name="rating" value="3">
+        <label for="star3">★</label>
+
+        <input type="radio" id="star2" name="rating" value="2">
+        <label for="star2">★</label>
+
+        <input type="radio" id="star1" name="rating" value="1">
+        <label for="star1">★</label>
+    </div> {% endcomment %}
+
+    <div class="star-rating mb-2">
+
+    <input type="radio" id="star5" name="rating" value="5">
+    <label for="star5">★</label>
+
+    <input type="radio" id="star4" name="rating" value="4">
+    <label for="star4">★</label>
+
+    <input type="radio" id="star3" name="rating" value="3">
+    <label for="star3">★</label>
+
+    <input type="radio" id="star2" name="rating" value="2">
+    <label for="star2">★</label>
+
+    <input type="radio" id="star1" name="rating" value="1" required>
+    <label for="star1">★</label>
+
+</div>
+
+
+
+    <input type="submit" class="btn btn-warning" value="Submit Review">
+</form>
+</div>
+
+<!-- ================= Styling ================= -->
+<style>
+
+.star-rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    font-size: 1.8rem;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+/* correct glow direction */
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: gold;
+}
+
+
+
+.review-box {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 320px;
+    margin-top: 20px;
+}
+</style>
+
+{% endblock %}

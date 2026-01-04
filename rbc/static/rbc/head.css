@@ -1,0 +1,278 @@
+.section1{
+    display: flex;
+    justify-content: center;
+}
+
+.section{
+    display : grid;
+    grid-template-columns: 1fr 7fr 1fr;
+}
+.but{
+    border:1;
+    background-color: #f1f1f1;
+    cursor: pointer;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    margin-left:10px;
+    margin-right:10px;
+    margin-top:10px;
+    margin-bottom:10px;
+    height:40px;
+
+}
+/* FORM CONTAINER */
+.form-box {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.form-box input[type="submit"] {
+    background: #ff9800;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-box input[type="submit"]:hover {
+    background: #e68900;
+}
+.but a{
+    text-decoration:none;
+}
+.but:hover, .but:focus {
+    background-color: #2980B9;
+}
+.dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  
+.dropdown-content {
+    position: absolute;
+    background-color: #f1f1f1;
+    min-width: 250px;
+    min-height:120px;
+    overflow: auto;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.cent{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+/* .cent-grid{
+    place-self:center;
+    display:grid;
+    grid-template-columns: 1fr 4fr 2fr 3fr 2fr;
+} */
+
+.acc{
+    position: relative;
+    display: inline-block;
+}
+
+.acc-content{
+    justify-items: center;
+    position: absolute;
+    width:120px;
+    background-color: #f1f1f1;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+   
+}
+
+.ham{
+    position: relative;
+    display: inline-block;
+}
+
+.ham-content{
+    justify-items: center;
+    position: absolute;
+    width:120px;
+    background-color: #f1f1f1;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+   
+}
+
+
+.dashboardbase{
+    display:grid;
+    grid-template-columns: 2fr 7fr;
+}
+
+
+/* Input focus effect */
+.form-box input:focus {
+    border-color: #ff9800;
+    outline: none;
+    box-shadow: 0 0 5px rgba(255,152,0,0.6);
+}
+
+/* Button animation */
+.form-box input[type="submit"] {
+    transition: 0.3s;
+}
+
+.form-box input[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+/* Card entry animation */
+.form-box {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.food-list {
+    width: 100%;
+}
+
+.food-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 100px 80px 140px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.food-row a {
+    display: inline-block;
+    text-decoration: none;
+    color: black;
+}
+
+.food-row p {
+    margin: 0;
+    padding: 0;
+}
+
+.food-row button {
+    white-space: nowrap;
+}
+
+.food-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.food-name {
+    font-weight: 600;
+}
+
+.food-ingredients {
+    font-size: 13px;
+    color: #555;
+}
+
+/* ADMIN MENU LIST */
+
+.admin-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 120px 80px 200px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.admin-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-name {
+    font-weight: 600;
+}
+
+.admin-ingredients {
+    font-size: 13px;
+    color: #555;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.cart-container {
+  max-width: 800px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.cart-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background: #f8f9fa;
+}
+
+.cart-price {
+  font-weight: bold;
+}
+
+.cart-summary {
+  border-top: 2px solid #ddd;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.cart-actions {
+  margin-top: 15px;
+}
+
+.cart-actions button {
+  margin: 0 10px;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.checkout-btn {
+  background-color: #28a745;
+  color: white;
+}
